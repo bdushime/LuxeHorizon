@@ -306,18 +306,14 @@ export const toursData = [
       {
         "type": "ul",
         "items": [
-          "Golden Monkeys permit",
-          "Chimpanzee trekking",
-          "Canopy Walk/Nyungwe Waterfall",
-          "Women Tea plantation & Tea pickers Community",
-          "Nyanza King’s Palace guided visit",
-          "Private Kigali City tour & Genocide Memorial visit",
-          "All on-ground transportation on a 4×4 Vehicle with a Professional Private Guide",
-          "In-country and regional flights as well as Helicopter transfers whenever required",
-          "All accommodation",
+          "Car hire (Luxury 4×4) with professional driver guides",
+          "All transport & transfers",
+          "All accommodation as per itinerary",
+          "All meals as per program",
+          "All mentioned activities and Park entry fees",
+          "Water & Wifi on the vehicle throughout the trip",
           "Evacuation cover",
-          "WiFi",
-          "Bottled water on safari."
+          "All government taxes"
         ]
       }
     ],
