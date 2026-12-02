@@ -1,5 +1,11 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import './PortalGate.css'
+
+const lineIn = {
+  hidden: { opacity: 0, y: 14 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }
+}
 
 export default function PortalGate({ isOpen, onSelectTourism }) {
   const [selected, setSelected] = useState(false)
@@ -51,39 +57,40 @@ export default function PortalGate({ isOpen, onSelectTourism }) {
           }}
           className="absolute inset-0 h-full w-full object-cover object-[center_60%]"
         />
-        {/* Darken the bamboo canopy at the top so the headline reads clearly
-            without covering the team's faces in the middle of the frame. */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/40" />
+        {/* Darkening behind the wording (side on wide screens, bottom on tall ones) */}
+        <div className="portal-shade" />
 
         {/* Top Header Logo */}
         <div className="relative z-10 flex items-center justify-between w-full">
           <img
             src="/LuxeHorizon-removebg-preview.webp"
             alt="Luxe Horizons Africa"
-            className="h-12 sm:h-16 w-auto object-contain drop-shadow-md"
+            className="portal-logo h-12 sm:h-16 w-auto object-contain"
           />
         </div>
 
-        {/* Center Main Headline - Bigger Size */}
-        <div className="relative z-10 mb-auto pt-8 sm:pt-12 max-w-4xl text-left">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.05 }}
-            className="mb-2 font-serif text-2xl sm:text-4xl md:text-5xl uppercase leading-snug font-normal tracking-wide text-[#c6a15b] [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)]"
-          >
+        {/* Wording: one font, one colour, stacked — placed beside / below the
+            team so it never sits on anyone's face (see PortalGate.css). */}
+        <motion.div
+          className="portal-copy"
+          initial="hidden"
+          animate="shown"
+          variants={{ shown: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } } }}
+        >
+          <motion.p className="portal-line" variants={lineIn}>
             Expert Local DMC
           </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="font-serif text-2xl sm:text-4xl md:text-5xl text-[#F8F6F0] leading-snug font-normal tracking-wide [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)]"
-          >
-            We Love What We Do. <br />
-            <span className="text-[#c6a15b] italic font-normal drop-shadow">You Will Love Where <br />We Take You.</span>
-          </motion.h1>
-        </div>
+          <motion.span className="portal-rule" variants={lineIn} aria-hidden="true" />
+          <h1>
+            <motion.span className="portal-line" variants={lineIn}>We Love</motion.span>
+            <motion.span className="portal-line" variants={lineIn}>What We Do.</motion.span>
+            <motion.span className="portal-line" variants={lineIn}>You Will Love Where</motion.span>
+            <motion.span className="portal-line" variants={lineIn}>We Take You.</motion.span>
+          </h1>
+        </motion.div>
+
+        {/* spacer keeps the logo at the top and "Explore" at the bottom */}
+        <div className="flex-1" />
 
         {/* Bottom subtle indicator */}
         <div className="relative z-10 flex w-full items-center justify-end text-xs text-[#F8F6F0] pt-4">

@@ -5,6 +5,7 @@ import Nav from './components/Nav.jsx'
 import MenuOverlay from './components/MenuOverlay.jsx'
 import ScrollToHash from './components/ScrollToHash.jsx'
 import BackHomeButton from './components/BackHomeButton.jsx'
+import WhatsAppButton from './components/WhatsAppButton.jsx'
 import HomePage from './components/HomePage.jsx'
 import DestinationsPage from './components/DestinationsPage.jsx'
 import DestinationDetailPage from './components/DestinationDetailPage.jsx'
@@ -44,6 +45,7 @@ function AppRoutes() {
     <>
       <ScrollToHash />
       {!isAdmin && <BackHomeButton />}
+      {!isAdmin && <WhatsAppButton />}
       {!isNotFound && !isAdmin && (
         <PortalGate
           isOpen={portalOpen}

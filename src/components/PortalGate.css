@@ -1,0 +1,88 @@
+/* Opening screen wording.
+   Client feedback: one font for all the wording, stacked, and never on
+   anyone's face. In the photo the team's faces sit across the middle
+   (≈25%–78% of the width, ≈32%–46% of the height), so:
+   - wide screens: the stack sits in the free bamboo strip on the LEFT;
+   - tall / narrow screens (where the photo is cropped to the group): the
+     stack sits at the BOTTOM, below the faces. */
+
+.portal-copy {
+  position: absolute;
+  z-index: 10;
+  font-family: var(--serif);
+  font-weight: 500;
+  color: #f8f6f0;
+  line-height: 1.18;
+  letter-spacing: 0.005em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+.portal-copy p,
+.portal-copy h1 {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+.portal-line {
+  display: block;
+}
+.portal-rule {
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: #c6a15b;
+  margin: 0.7em 0;
+}
+
+/* Darkening behind the stack so it always reads, whatever the photo does */
+.portal-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- Wide screens: column on the left ---------- */
+@media (min-aspect-ratio: 4/3) {
+  .portal-copy {
+    left: 4vw;
+    top: 50%;
+    transform: translateY(-46%);
+    max-width: 17vw; /* right edge (≈21vw) stays clear of the faces (≈24% at full zoom) */
+    font-size: clamp(18px, 2.3vw, 44px);
+  }
+  .portal-shade {
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 22%, rgba(0, 0, 0, 0) 38%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, 0.35) 100%);
+  }
+}
+
+/* short landscape screens (e.g. a phone turned sideways) */
+@media (min-aspect-ratio: 4/3) and (max-height: 520px) {
+  .portal-copy {
+    font-size: 15px;
+    transform: translateY(-40%);
+  }
+}
+
+/* ---------- Tall / narrow screens: stack at the bottom ---------- */
+@media (max-aspect-ratio: 4/3) {
+  .portal-copy {
+    left: 7vw;
+    right: 7vw;
+    bottom: 96px; /* clears the "Explore →" row */
+    font-size: clamp(20px, 5.6vw, 38px);
+  }
+  .portal-shade {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 18%),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.55) 30%, rgba(0, 0, 0, 0) 50%);
+  }
+}
+
+/* The logo artwork is dark green; over the photo it is shown in white,
+   the same way the navbar shows it over photo heroes. */
+.portal-logo {
+  filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+}
